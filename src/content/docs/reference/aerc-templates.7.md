@@ -7,12 +7,7 @@ sidebar:
   badge:
     text: man
     variant: note
-# Auto-generated from upstream aerc 0.21.0
 ---
-
-:::tip[aerc 0.21.0]
-This reference tracks **aerc 0.21.0**. [View upstream source](https://git.sr.ht/~rjarry/aerc/tree/master/item/doc).
-:::
 
 :::note[Auto-generated reference]
 This page is auto-generated from the upstream aerc man pages. To suggest changes, submit patches to the [aerc mailing list](https://lists.sr.ht/~rjarry/aerc-devel).
@@ -104,6 +99,15 @@ available always.
 
 > ```
 > {{.SubjectBase}}
+> ```
+
+**BodyPreview**
+
+> The first 256 characters of the first non-attachment text/plain part.
+> Not available for IMAP and JMAP.
+
+> ```
+> {{.BodyPreview}}
 > ```
 
 **Number**
@@ -343,6 +347,15 @@ available always.
 
 > ```
 > {{.PendingKeys}}
+> ```
+
+> The number of marked messages in the current folder. This is useful to
+> show a marker counter on the status line, so you can quickly see how
+> many messages you have selected for batch operations, or help you count
+> messages.
+
+> ```
+> {{.MarkedCount}}
 > ```
 
 **Terminal**
@@ -631,7 +644,7 @@ aerc provides the following additional functions:
 > not match any of the expressions, leave it unstyled.
 
 > ```
-> {{.StyleSwitch .Subject (`^(\[[\w-]+\]\s*)?\[(RFC )?PATCH` "cyan")}}
+> {{.StyleSwitch .Subject (case `^(\[[\w-]+\]\s*)?\[(RFC )?PATCH` "cyan")}}
 > {{.StyleSwitch (.From | names | join ", ") (case `Tim` "cyan") (case `Robin` "pink-blink") (default "blue")}}
 > ```
 
