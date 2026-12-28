@@ -7,12 +7,7 @@ sidebar:
   badge:
     text: man
     variant: note
-# Auto-generated from upstream aerc 0.21.0
 ---
-
-:::tip[aerc 0.21.0]
-This reference tracks **aerc 0.21.0**. [View upstream source](https://git.sr.ht/~rjarry/aerc/tree/master/item/doc).
-:::
 
 :::note[Auto-generated reference]
 This page is auto-generated from the upstream aerc man pages. To suggest changes, submit patches to the [aerc mailing list](https://lists.sr.ht/~rjarry/aerc-devel).
@@ -23,7 +18,8 @@ This page is auto-generated from the upstream aerc man pages. To suggest changes
 **carddav-query** [**-h**] [**-l** *<limit>*] [**-v**] [**-c** *<file>*]
 
 \[**-s** *<section>*] [**-k** _<key\*source>*] [**-C** _<key\_cred\*cmd>*]
-\[**-s** _<server\*url>*] [**-u** *<username>*] [**-p** *<password>*] *<term>* [*<term>* ...]
+\[**-s** _<server\*url>*] [**-u** *<username>*] [**-p** *<password>*]
+\[**-a** *<attributes>*] *<term>* [*<term>* ...]
 
 This tool has been tailored for use as **address-book-cmd** in [aerc-config(5)](/reference/aerc-config.5/).
 
@@ -89,11 +85,18 @@ This tool has been tailored for use as **address-book-cmd** in [aerc-config(5)](
 
 > Password for the specified user. Overrides configuration file.
 
+**-a** *<attributes>*, **--attributes** *<attributes>*
+
+> Comma separated list of vCard attributes in which to search for
+> *<term>*. Attribute names are case insensitive.
+
+> Default: *FN,EMAIL,NICKNAME,ORG,TITLE*
+
 ## POSITIONAL ARGUMENTS
 
 *<term>*
-	Search term. Will be used to search contacts from their FN (formatted
-	name), EMAIL, NICKNAME, ORG (company) and TITLE fields.
+	Search term. Will be used to search contacts from the attributes
+	selected with **--attributes**.
 
 ## EXAMPLES
 

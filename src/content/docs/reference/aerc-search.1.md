@@ -7,12 +7,7 @@ sidebar:
   badge:
     text: man
     variant: note
-# Auto-generated from upstream aerc 0.21.0
 ---
-
-:::tip[aerc 0.21.0]
-This reference tracks **aerc 0.21.0**. [View upstream source](https://git.sr.ht/~rjarry/aerc/tree/master/item/doc).
-:::
 
 :::note[Auto-generated reference]
 This page is auto-generated from the upstream aerc man pages. To suggest changes, submit patches to the [aerc mailing list](https://lists.sr.ht/~rjarry/aerc-devel).
@@ -22,17 +17,18 @@ This page is auto-generated from the upstream aerc man pages. To suggest changes
 
 This syntax is common to all backends.
 
-**:filter** [**-rubae**] [**-x** *<flag>*] [**-X** *<flag>*] [**-H** *<header>:[<value>]*] [**-f** *<from>*] [**-t** *<to>*] [**-c** *<cc>*] [**-d** *<start[..end]>*] [*<terms>*...]
-**:search** [**-rubae**] [**-x** *<flag>*] [**-X** *<flag>*] [**-H** *<header>:[<value>]*] [**-f** *<from>*] [**-t** *<to>*] [**-c** *<cc>*] [**-d** *<start[..end]>*] [*<terms>*...]
+**:filter** [**-rubave**] [**-x** *<flag>*] [**-X** *<flag>*] [**-k** *<keyword>*] [**-K** *<keyword>*] [**-H** *<header>:[<value>]*] [**-f** *<from>*] [**-t** *<to>*] [**-c** *<cc>*] [**-d** *<start[..end]>*] [*<terms>*...]
+**:search** [**-rubave**] [**-x** *<flag>*] [**-X** *<flag>*] [**-k** *<keyword>*] [**-K** *<keyword>*] [**-H** *<header>:[<value>]*] [**-f** *<from>*] [**-t** *<to>*] [**-c** *<cc>*] [**-d** *<start[..end]>*] [*<terms>*...]
 
 > Searches the current folder for messages matching the given set of
 > conditions.
 
 > **:filter** restricts the displayed messages to only the search results.
 
-> Each space separated term of *<terms>*, if provided, is searched
-> case-insensitively among subject lines unless **-b** or **-a** are
-> provided.
+> Each space separated term of *<terms>*, if provided, is searched among
+> subject lines unless **-b** or **-a** are provided. Terms are searched
+> case-insensitively when all letters are lower-case, but case-sensitively if
+> at least one letter is upper-case.
 
 > **-r**: Search for read messages
 
@@ -54,6 +50,14 @@ This syntax is common to all backends.
   	*draft*
   		Draft messages
 
+> **-k** *<keyword>*, **-K** *<keyword>*: Restrict search to messages with or without the custom *<keyword>*
+  Use **-k** to search for messages with the keyword set.
+  Use **-K** to search for messages without the keyword set.
+
+  Unlike **-x**/**-X**, which accept a fixed set of system flags, these
+  accept arbitrary keywords (user-defined flags). Only the IMAP and
+  JMAP backends support searching by keyword.
+
 > **-H** *<header>:[<value>]*:
   Search in the headers of the messages for a specific *<header>* that matches *<value>*,
   *<value>* can be omitted to only search for a *<header>*.
@@ -63,6 +67,8 @@ This syntax is common to all backends.
 > **-b**: Search in the body of the messages
 
 > **-a**: Search in the entire text of the messages
+
+> **-v**: Exclude messages which match this search
 
 > **-e**: Instruct the backend to use a custom search extension
   (such as X-GM-EXT-1 if available). Search terms are expected
